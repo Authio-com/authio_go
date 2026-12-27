@@ -61,3 +61,22 @@ func TestPathIDsAreEscaped(t *testing.T) {
 		}
 	}
 }
+
+func TestRequestsReportTheRealVersion(t *testing.T) {
+	var got string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		got = r.Header.Get("User-Agent")
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	defer srv.Close()
+	c, err := New("sk_test_x", WithBaseURL(srv.URL))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := c.do(context.Background(), http.MethodGet, "/v1/x", nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	if got != "authio-go/"+Version {
+		t.Fatalf("User-Agent = %q", got)
+	}
+}

@@ -18,6 +18,10 @@ import (
 
 const (
 	defaultBaseURL = "https://api.authio.com"
+
+	// Version is this library's release. The release workflow refuses a tag
+	// that does not match it.
+	Version = "0.4.2"
 )
 
 // Client is the entrypoint for server-side calls into Authio.
@@ -189,7 +193,7 @@ func (c *Client) do(ctx context.Context, method, path string, body, out any) err
 		return err
 	}
 	req.Header.Set("Authorization", "Bearer "+c.APIKey)
-	req.Header.Set("User-Agent", "authio-go/0.1.0")
+	req.Header.Set("User-Agent", "authio-go/"+Version)
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}

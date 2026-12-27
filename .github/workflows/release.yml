@@ -24,7 +24,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@7a3fe6cf4cb3a834922a1244abfce67bcef6a0c5 # v6.0.0
         with:
-          go-version: '1.26.11'
+          go-version: '1.26.12'
+      - name: Tag matches the version the library reports
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          grep -qE "^[[:space:]]*Version = \"${TAG#v}\"$" authio.go || {
+            echo "::error::authio.go reports a different Version than ${TAG}"
+            exit 1
+          }
       - run: go vet ./...
       - run: go test -race -count=1 ./...
       - run: go build ./...
