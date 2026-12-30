@@ -21,7 +21,7 @@ const (
 
 	// Version is this library's release. The release workflow refuses a tag
 	// that does not match it.
-	Version = "0.4.2"
+	Version = "0.5.0"
 )
 
 // Client is the entrypoint for server-side calls into Authio.
